@@ -14,27 +14,30 @@ eg:
 
 Then you have to add this Code into your execute() function
 
-   $message = $this->getMessage();
-   $chat_id = $message->getChat()->getId();
-   $locktext = 'This Command is locked in this Chat';
-   if(!Unlock::isUnlocked($chat_id)){
-   $data = ['chat_id' => $chat_id,'text' => $locktext];
-   return Request::sendMessage($data);
-   }
+    $message = $this->getMessage();
+    $chat_id = $message->getChat()->getId();
+    $locktext = 'This Command is locked in this Chat';
+    
+    if(!Unlock::isUnlocked($chat_id)){
+    $data = ['chat_id' => $chat_id,'text' => $locktext];
+    return Request::sendMessage($data);
+    }
 
 eg:
 
-   public function execute()
-   {
-   $message = $this->getMessage();
-   $chat_id = $message->getChat()->getId();
-   $locktext = 'This Command is locked in this Chat';
-   if(!Unlock::isUnlocked($chat_id)){
-   $data = ['chat_id' => $chat_id,'text' => $locktext];
-   return Request::sendMessage($data);
-   }
-   // your command code eg:
-   $data = ['chat_id' => $chat_id,'text' => 'Hello'];
-   return Request::sendMessage($data);
-   }
+    public function execute()
+    {
+    $message = $this->getMessage();
+    $chat_id = $message->getChat()->getId();
+    $locktext = 'This Command is locked in this Chat';
+    
+    if(!Unlock::isUnlocked($chat_id)){
+    $data = ['chat_id' => $chat_id,'text' => $locktext];
+    return Request::sendMessage($data);
+    }
+    
+    // your command code eg:
+    $data = ['chat_id' => $chat_id,'text' => 'Hello'];
+    return Request::sendMessage($data);
+    }
 
