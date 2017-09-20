@@ -41,3 +41,6 @@ eg:
     return Request::sendMessage($data);
     }
 
+
+
+You also have to import the `chat_unlock.sql` into your PHP Telegram Bot Database
